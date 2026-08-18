@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Projet séparé (Flutter) — ne pas inclure
+Animalo/
+Animalo.worktrees/
+
+# Pages projets archivées (obsolètes)
+projets/_ancien/
+
+# Node
+node_modules/
+
+# Vercel
+.vercel/

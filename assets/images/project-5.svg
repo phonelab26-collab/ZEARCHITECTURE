@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="a1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f1ed"/>
+      <stop offset="1" stop-color="#c9c8c2"/>
+    </linearGradient>
+    <linearGradient id="a2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#34373e"/>
+      <stop offset="1" stop-color="#151619"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1200" fill="#e5e4df"/>
+  <path d="M0 1200 V180 H520 V1200 Z" fill="#a9a8a2"/>
+  <path d="M520 1200 V360 H760 V1200 Z" fill="#ecebe6"/>
+  <path d="M760 1200 V80 H1040 V1200 Z" fill="#23262b"/>
+  <path d="M1040 1200 V520 H1600 V1200 Z" fill="#6d6f76"/>
+  <g stroke="#111" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="420" x2="1600" y2="420"/>
+    <line x1="0" y1="620" x2="1600" y2="620"/>
+  </g>
+  <g fill="#23262b" opacity="0.85">
+    <rect x="820" y="200" width="50" height="120"/>
+    <rect x="900" y="150" width="50" height="170"/>
+    <rect x="980" y="260" width="50" height="60"/>
+  </g>
+  <circle cx="1350" cy="300" r="70" fill="#e5e4df" opacity="0.12"/>
+</svg>

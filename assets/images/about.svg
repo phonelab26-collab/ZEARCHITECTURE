@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="p1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a2d33"/>
+      <stop offset="1" stop-color="#0b0c0e"/>
+    </linearGradient>
+    <linearGradient id="p2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8d8c86"/>
+      <stop offset="1" stop-color="#4e4f53"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#p1)"/>
+  <g fill="#f4f3ef">
+    <rect x="200" y="520" width="300" height="980" opacity="0.9"/>
+    <rect x="560" y="700" width="260" height="800" opacity="0.96"/>
+  </g>
+  <g fill="#0b0c0e" opacity="0.35">
+    <rect x="230" y="560" width="70" height="940"/>
+    <rect x="590" y="740" width="60" height="760"/>
+  </g>
+  <g fill="#b7b6b0" opacity="0.9">
+    <polygon points="700,1200 880,640 1040,1200"/>
+    <polygon points="560,1200 760,520 980,1200" fill="#6d6f76" opacity="0.55"/>
+  </g>
+  <g stroke="#f4f3ef" stroke-opacity="0.1" stroke-width="1">
+    <line x1="0" y1="1010" x2="1200" y2="1010"/>
+    <line x1="0" y1="1130" x2="1200" y2="1130"/>
+  </g>
+</svg>

@@ -1,0 +1,144 @@
+# SUIVI DU PROJET — SITE ZE ARCHITECTURE
+
+> Dernière mise à jour : 15 août 2026
+> Ce fichier sert de mémoire. Le lire en début de session pour reprendre où on en est.
+
+---
+
+## 1. ÉTAT ACTUEL DU SITE
+
+### Coordonnées en ligne (vérifiées)
+| Élément | Valeur |
+|---------|--------|
+| 🏢 Nom du cabinet | ZE Architecture |
+| 👩🏼‍💼 Fondatrice | **Zineb El Mabrouki** |
+| ✉️ Email | **ze.architecture13@gmail.com** |
+| 📱 Tél. mobile | **+212 (0) 665 115 230** |
+| ☎️ Tél. fixe | **+212 (0) 521 093 536** |
+| 📍 Adresse | Angle Bd Gherb et Chenguite, Imm Mezzour RDC, **Mohammedia, Maroc** |
+| 🌍 Localisation | Mohammedia (Maroc) — +1 mobile, +1 fixe |
+
+### Stack technique
+- HTML / CSS / Vanilla JS statique (aucun framework)
+- i18n FR/EN maison (`js/i18n.js` → minifié)
+- FormSubmit.io pour le formulaire de contact
+- Google Fonts : Archivo
+
+### Structure des fichiers
+```
+site archi zineb/
+├── index.html          (Accueil)
+├── projets.html        (Galerie projets + filtres)
+├── a-propos.html       (Cabinet)
+├── contact.html        (Contact + formulaire FormSubmit)
+├── projets/            (7 fiches projets)
+│   ├── villa-horizon.html
+│   ├── maison-linea.html
+│   ├── atelier-lumiere.html
+│   ├── tour-serena.html
+│   ├── residence-artistes.html
+│   ├── pavillon-mineral.html
+│   └── appartement-lumina.html
+├── css/                (style.css + style.min.css)
+├── js/                 (main.js + main.min.js, i18n.js + i18n.min.js)
+├── assets/images/      (hero, about, project-1 à 7 en SVG)
+├── sitemap.xml         (11 URLs, lastmod 2026-08-07)
+├── robots.txt
+├── SUIVI.md            ← ce fichier
+└── Animalo/            (AUTRE projet Flutter — ne pas mélanger)
+```
+
+---
+
+## 2. HISTORIQUE DES MODIFICATIONS
+
+### 7 août 2026 — Audit + corrections majeures
+- [x] **Audit complet** réalisé → `AUDIT_RAPPORT.md`, `SOLUTIONS_TECHNIQUES.md`, `PROMPT_TRAVAIL.md`
+- [x] **Formulaire de contact fonctionnel** : envoi réel vers `ze.architecture13@gmail.com` via **FormSubmit**
+  - Sujet + template table + honeypot anti-spam
+  - Redirection `?sent=1` → message de succès
+- [x] **Validation formulaire** : nom/email/message au blur + au submit, erreurs inline, scroll vers le 1er champ
+- [x] **Sitemap** mis à jour (lastmod → 2026-08-07)
+- [x] **Minification** : style.min.css (-29%), main.min.js (-31%), i18n.min.js (-15%)
+- [x] Les 11 pages HTML pointent vers les versions `.min` (originaux conservés)
+- [x] **Découverte** : les 7 pages projets existaient déjà (audit initial était erroné sur ce point)
+
+### 15 août 2026 — Mise à jour coordonnées
+- [x] **Email** : `studio@zearchitecture.fr` → `ze.architecture13@gmail.com` (13 occurrences, + endpoint FormSubmit + fichiers .md)
+- [x] **Téléphones** : +212 (0) 665 115 230 et +212 (0) 521 093 536 (footers + page contact, liens cliquables)
+- [x] **Adresse** : Angle Bd Gherb et Chenguite, Imm Mezzour RDC, Mohammedia, Maroc
+- [x] **Cabinet → Mohammedia** : hero (« Basé à Mohammedia »), tags footer, marquees, meta descriptions, carte SVG du contact, footer « Mohammedia — Maroc » (FR + EN)
+- [x] **Nom fondatrice** : Zineb El Amrani → **Zineb El Mabrouki** (a-propos + i18n FR/EN + alt image)
+
+### Fichiers modifiés depuis (11 et 14 août — fait hors session, à vérifier)
+- `index.html`, `projets.html`, `sitemap.xml` ont été modifiés le 11 août
+- `.DS_Store` le 14 août
+- Un dossier `Animalo/` (projet Flutter) est apparu — **projet séparé, ne pas confondre**
+
+---
+
+## 3. CE QUI RESTE À FAIRE
+
+### ⚠️ En attente de votre apport (bloquant pour projets)
+- [ ] **Lieux réels des 7 projets** : vous devez me donner chaque projet avec son emplacement
+  - Villes annoncées : Casa Ben Slimane, Ain Sebaa, Casablanca (+ Mohammedia)
+  - Actuellement encore : Villa Horizon (Saint-Jean-Cap-Ferrat), Maison Linéa (Bordeaux), Atelier Lumière (Paris), Tour Séréna (Lyon), Résidence d'artistes (Marseille), Pavillon Minéral (Annecy), Appartement Lumina (Paris)
+- [ ] **Photos réelles des projets** : remplacer les SVG placeholder par les vraies photos
+  - Images actuelles : `assets/images/project-1.svg` → `project-7.svg`
+
+### 🟠 À faire
+- [ ] Mettre à jour les descriptions de projets (textes FR/EN dans `i18n.js` si les projets changent)
+- [ ] Vérifier le `sitemap.xml` une fois les lieux mis à jour
+- [ ] Tester l'envoi réel du formulaire (valider la confirmation FormSubmit → activation)
+- [ ] Google Analytics (optionnel)
+- [ ] Déploiement en ligne (pas encore fait — le site tourne en local uniquement)
+
+### 🟢 Bonus / plus tard
+- [ ] Git + versionning
+- [ ] Vraies photos du cabinet / portrait de Zineb
+- [ ] Open Graph images dédiées (1200×630)
+- [ ] Pense-bête : fichier `AGENTS.md` pour automatiser le suivi
+
+---
+
+## 4. COMMANDES UTILES
+
+### Lancer le site en local
+```bash
+cd "/Users/zineb/Documents/site archi zineb"
+python3 -m http.server 8090
+# puis ouvrir : http://localhost:8090/
+```
+
+### Arrêter le serveur
+```bash
+kill $(lsof -ti:8090)
+```
+
+### Régénérer les fichiers minifiés (après modification de style.css / main.js / i18n.js)
+```bash
+npx --yes csso-cli css/style.css --output css/style.min.css
+npx --yes terser js/main.js --output js/main.min.js
+npx --yes terser js/i18n.js --output js/i18n.min.js
+```
+
+### Vérifier qu'aucune info obsolète ne traîne
+```bash
+grep -rn "El Amrani\|studio@zearchitecture\|33100000000\|12 rue des Architectes" .
+```
+
+---
+
+## 5. PENSER À NOTER À CHAQUE SESSION
+1. ✅ Ce qui a été fait (date + description)
+2. 📍 Où on en est (état d'avancement)
+3. ⏭️ Prochaine étape
+4. ⚠️ Points bloquants (ex: en attente des lieux/photos projets)
+
+---
+
+## 6. CONTEXTE SUPPLEMENTAIRE
+- **FormSubmit** : à la 1ère soumission réelle, un email de confirmation sera envoyé à `ze.architecture13@gmail.com` — cliquer une fois pour activer la réception.
+- **i18n** : 174 clés FR = 174 clés EN (vérifié, aucune clé manquante).
+- **Navigation projets** : chaîne circulaire fonctionnelle (villa-horizon → atelier-lumière → tour-serena → residence-artistes → pavillon-mineral → maison-linea → appartement-lumina → villa-horizon).
+- Les documents `AUDIT_RAPPORT.md`, `SOLUTIONS_TECHNIQUES.md`, `PROMPT_TRAVAIL.md` restent disponibles pour référence.

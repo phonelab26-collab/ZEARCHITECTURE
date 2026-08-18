@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="s1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e3238"/>
+      <stop offset="1" stop-color="#101114"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1200" fill="#111215"/>
+  <rect width="1600" height="1200" fill="url(#s1)" opacity="0.4"/>
+  <g fill="#f4f3ef">
+    <rect x="180" y="760" width="240" height="440" opacity="0.94"/>
+    <rect x="480" y="640" width="240" height="560" opacity="0.85"/>
+    <rect x="780" y="700" width="240" height="500" opacity="0.92"/>
+  </g>
+  <g fill="#111" opacity="0.14">
+    <rect x="210" y="800" width="60" height="400"/>
+    <rect x="510" y="680" width="60" height="520"/>
+    <rect x="810" y="740" width="60" height="460"/>
+  </g>
+  <circle cx="1200" cy="340" r="210" fill="#f4f3ef" opacity="0.14"/>
+  <circle cx="1200" cy="340" r="120" fill="none" stroke="#f4f3ef" stroke-opacity="0.35" stroke-width="1"/>
+  <g stroke="#f4f3ef" stroke-opacity="0.14" stroke-width="1">
+    <line x1="0" y1="900" x2="1600" y2="900"/>
+    <line x1="0" y1="1010" x2="1600" y2="1010"/>
+  </g>
+</svg>
