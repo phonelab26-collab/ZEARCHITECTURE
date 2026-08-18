@@ -1,6 +1,6 @@
 # SUIVI DU PROJET — SITE ZE ARCHITECTURE
 
-> Dernière mise à jour : 15 août 2026
+> Dernière mise à jour : 17 août 2026
 > Ce fichier sert de mémoire. Le lire en début de session pour reprendre où on en est.
 
 ---
@@ -69,6 +69,20 @@ site archi zineb/
 - [x] **Adresse** : Angle Bd Gherb et Chenguite, Imm Mezzour RDC, Mohammedia, Maroc
 - [x] **Cabinet → Mohammedia** : hero (« Basé à Mohammedia »), tags footer, marquees, meta descriptions, carte SVG du contact, footer « Mohammedia — Maroc » (FR + EN)
 - [x] **Nom fondatrice** : Zineb El Amrani → **Zineb El Mabrouki** (a-propos + i18n FR/EN + alt image)
+
+### 17 août 2026 — Projets réels + Déploiement
+- [x] **Drive architecte récupéré** : 2 zips (Aménagements Cafés, Sport & Loisirs)
+- [x] **13 photos importées** dans `assets/images/projets/` (grain-de-cafe ×8, sport-et-loisirs ×5)
+- [x] **7 projets fictifs remplacés** par les vrais (anciennes pages archivées dans `projets/_ancien/`)
+  - Grain de Café — Mansouria, Mohammedia (Intérieur, 8 photos)
+  - Sport et Loisirs — Casablanca (Tertiaire, 5 photos)
+  - Café La Zone — Bernoussi, Casablanca (Intérieur, **pas de photo** — placeholder hero.svg)
+- [x] **3 pages détail créées** : grain-de-cafe.html, sport-et-loisirs.html, cafe-la-zone.html
+- [x] `i18n.js` nettoyé (blocs proj.4-7 supprimés), 130 clés FR = EN
+- [x] `projets.html`, `index.html`, `sitemap.xml` mis à jour
+- [x] **Git init + dépôt GitHub** : https://github.com/phonelab26-collab/ZEARCHITECTURE
+  - `.gitignore` + `.vercelignore` excluent **Animalo/** (projet séparé, non touché)
+- [x] **Déploiement Vercel** : https://zearchitecture.vercel.app (200 OK sur toutes les pages)
 
 ### Fichiers modifiés depuis (11 et 14 août — fait hors session, à vérifier)
 - `index.html`, `projets.html`, `sitemap.xml` ont été modifiés le 11 août
