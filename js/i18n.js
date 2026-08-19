@@ -115,10 +115,11 @@ const I18N = {
     /* À propos */
     'about.title': 'Le cabinet',
     'about.lead': 'Un studio indépendant d\u2019architecture et de design d\u2019intérieur, attentif au contexte et aux usages.',
-    'about.h2': 'Penser le bâti comme une extension sensible du paysage et de ses habitants.',
-    'about.p1': 'Fondé par Zineb El Mabrouki, ZE Architecture est un cabinet indépendant qui conçoit des bâtiments sobres, durables et ancrés dans leur territoire. Nous croyons en une architecture mesurée : celle qui écoute avant de dessiner.',
-    'about.p2': 'Du logement individuel aux équipements publics, chaque projet naît d\u2019un dialogue avec le site, le climat, les matériaux et les usages réels de celles et ceux qui l\u2019habiteront. Le design d\u2019intérieur prolonge cette même exigence, du seuil de la porte jusqu\u2019au moindre détail.',
-    'about.p3': 'L\u2019équipe accompagne ses clients de la première esquisse jusqu\u2019à la remise des clés, en garantissant une conduite de projet rigoureuse, transparente et exigeante.',
+    'about.h2': 'Chaque espace raconte une histoire — et la mienne commence toujours par vous.',
+    'about.p1': 'Je suis Zineb El Mabrouki, architecte diplômée de l\u2019École Nationale d\u2019Architecture et fondatrice de l\u2019Atelier ZE Architecture. Passionnée par l\u2019art de créer des espaces qui élèvent le quotidien, j\u2019allie l\u2019héritage marocain, l\u2019élégance contemporaine et un sens aigu du détail.',
+    'about.p2': 'Je crois profondément que chaque espace raconte une histoire — et la mienne commence toujours par vous : vos besoins, vos valeurs, votre mode de vie. Mon rôle est de transformer votre vision en un lieu harmonieux, durable et profondément humain.',
+    'about.p3': 'Architecte engagée, j\u2019accorde une grande importance à l\u2019impact social de mes projets. Je puise mon inspiration dans la générosité et la force des femmes marocaines, et je m\u2019efforce d\u2019allier le sens et la beauté.',
+    'about.p4': 'Qu\u2019il s\u2019agisse de rénovation, de construction ou de design d\u2019intérieur, mon équipe et moi vous accompagnons de la conception à la livraison, en vous offrant une expérience sur mesure, fluide et inspirante — un espace qui vous ressemble et dans lequel vous vous sentez bien.',
     'about.caption': 'Zineb El Mabrouki — Architecte fondatrice',
 
     'about.values.label': 'Nos valeurs',
@@ -281,10 +282,11 @@ const I18N = {
     /* À propos */
     'about.title': 'About',
     'about.lead': 'An independent architecture & interior design studio, attentive to context and use.',
-    'about.h2': 'Thinking of the built as a sensitive extension of the landscape and its inhabitants.',
-    'about.p1': 'Founded by Zineb El Mabrouki, ZE Architecture is an independent studio designing sober, sustainable buildings rooted in their territory. We believe in measured architecture: one that listens before it draws.',
-    'about.p2': 'From individual housing to public facilities, each project begins as a dialogue with the site, the climate, the materials and the real uses of those who will inhabit it. Interior design carries the same standard, from the front door down to the smallest detail.',
-    'about.p3': 'The team supports its clients from the first sketch to the handover of keys, guaranteeing rigorous, transparent and demanding project management.',
+    'about.h2': 'Every space tells a story — and mine always begins with you.',
+    'about.p1': 'I am Zineb El Mabrouki, an architect graduated from the National School of Architecture and founder of Atelier ZE Architecture. Passionate about the art of creating spaces that elevate everyday life, I combine Moroccan heritage, contemporary elegance, and a refined sense of detail.',
+    'about.p2': 'I deeply believe that every space tells a story, and mine always begins with you: your needs, your values, your lifestyle. My role is to transform your vision into a harmonious, sustainable, and deeply human place.',
+    'about.p3': 'As a committed architect, I place great importance on the social impact of my projects. I draw inspiration from the generosity and strength of Moroccan women, and I strive to combine purpose with beauty.',
+    'about.p4': 'Whether it\u2019s renovation, construction, or interior design, my team and I support you from concept to completion, offering you a tailor-made, seamless, and inspiring experience — a space that reflects who you are and makes you feel good.',
     'about.caption': 'Zineb El Mabrouki — Founder architect',
 
     'about.values.label': 'Our values',
