@@ -35,6 +35,33 @@ Fichiers touchés : `css/style.css(+min)`, `index.html`, `projets.html`,
 
 ---
 
+## 0 bis. FINITION VISUELLE (24 août 2026)
+
+Passe de polissage après la refonte Zaha :
+
+- **Home** : sections réordonnées pour que la numérotation éditoriale soit
+  séquentielle à l'écran — 01 Journal · 02 Travaux choisis · 03 Expertises
+  · 04 Le cabinet (le teaser « Le cabinet » était affiché avant « Expertises »).
+- **Révélation « rideau » des médias** : les images projets/journal/expertises
+  se dévoilent par le haut via `clip-path` (cohérent avec l'effet rideau de la
+  navigation), piloté par les classes `.reveal` existantes.
+- **Boutons `.btn`** : survol façon rideau (`clip-path`, `--btn-fill`) au lieu
+  du simple changement de fond — même langage que la navigation.
+- **Marquee footer** : pause de l'animation au survol.
+- **Indicateur « Défiler »** (hero) : micro-animation de pulsation verticale.
+- **Minifiés régénérés avec les vrais outils** : `csso-cli` (style.min.css
+  34,4 Ko → 24,7 Ko) et `terser` (main.min.js 11,6 Ko → 6,2 Ko,
+  i18n.min.js 19,3 Ko → 16,3 Ko).
+- **Hygiène** : `.gitignore` exclut désormais `.env*` ; suppression de
+  `opencode.json` du dépôt (contenait une clé API — ⚠️ clé toujours présente
+  dans l'historique git, à révoquer/régénérer côté fournisseur).
+- **sitemap.xml** : lastmod → 2026-08-24.
+
+Fichiers touchés : `index.html`, `css/style.css(+min)`, `js/main.min.js`,
+`js/i18n.min.js`, `sitemap.xml`, `.gitignore`, `opencode.json` (supprimé).
+
+---
+
 ## 1. ÉTAT ACTUEL DU SITE
 
 ### Coordonnées en ligne (vérifiées)

@@ -428,6 +428,22 @@ button:focus-visible {
   height: 56px;
   background: currentColor;
   opacity: 0.5;
+  animation: scrollPulse 2.8s var(--ease) infinite;
+}
+
+@keyframes scrollPulse {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scaleY(0.55);
+    transform-origin: top;
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scaleY(1);
+    transform-origin: top;
+  }
 }
 
 /* Page hero (interior pages) */
@@ -922,16 +938,38 @@ button:focus-visible {
   padding: 1.1rem 2.2rem;
   border: 1px solid currentColor;
   border-radius: 999px;
-  transition: background 0.4s var(--ease), color 0.4s var(--ease);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+
+/* Remplissage façon rideau (cohérent avec la navigation) */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--btn-fill, var(--color-ink));
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.5s var(--ease);
 }
 
 .btn:hover {
-  background: var(--color-ink);
   color: var(--color-bg);
 }
 
-.btn--light:hover {
-  background: var(--color-bg);
+.btn:hover::before,
+.btn:focus-visible::before {
+  clip-path: inset(0 0 0 0);
+}
+
+.btn--light {
+  --btn-fill: var(--color-bg);
+}
+
+.btn--light:hover,
+.btn--light:focus-visible {
   color: var(--color-ink);
 }
 
@@ -1047,6 +1085,10 @@ button:focus-visible {
   to {
     transform: translateX(-50%);
   }
+}
+
+.footer-marquee:hover span {
+  animation-play-state: paused;
 }
 
 .footer-bottom {
@@ -1635,6 +1677,23 @@ button:focus-visible {
 
 .reveal-delay-3 {
   transition-delay: 0.36s;
+}
+
+/* ---------- Révélation « rideau » des médias ---------- */
+/* Les images se dévoilent par le haut (clip-path), en écho au survol de la navigation */
+.reveal .project-media,
+.reveal .journal-media,
+.reveal .expertise-media,
+.reveal.media {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.2s var(--ease) 0.1s;
+}
+
+.reveal.is-visible .project-media,
+.reveal.is-visible .journal-media,
+.reveal.is-visible .expertise-media,
+.reveal.media.is-visible {
+  clip-path: inset(0 0 0 0);
 }
 
 /* ============================================================
