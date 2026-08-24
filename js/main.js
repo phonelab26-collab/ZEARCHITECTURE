@@ -79,6 +79,69 @@
     onScroll();
   }
 
+  /* ---------- Lien actif dans la navigation ---------- */
+  const navLinks = Array.from(document.querySelectorAll('.main-nav a.nav-link'));
+
+  function currentPage() {
+    return window.location.pathname.endsWith('/')
+      ? 'index.html'
+      : window.location.pathname.split('/').pop();
+  }
+
+  function setActiveNav(hash) {
+    const page = currentPage();
+    navLinks.forEach((link) => {
+      const url = new URL(link.href, window.location.origin);
+      const samePage =
+        (url.pathname.endsWith('/') ? 'index.html' : url.pathname.split('/').pop()) === page;
+      const isMatch = samePage && url.hash === (hash || '');
+      // Sur une même page sans ancre, le lien simple (sans #) reste actif
+      const fallback =
+        !hash && samePage && !url.hash;
+      link.classList.toggle('is-active', Boolean(isMatch || fallback));
+    });
+  }
+
+  if (navLinks.length) {
+    setActiveNav(window.location.hash);
+
+    // Scrollspy : surligne la section correspondante pendant le défilement
+    const spyTargets = Array.from(
+      new Set(
+        navLinks
+          .map((link) => new URL(link.href, window.location.origin).hash)
+          .filter(Boolean)
+      )
+    )
+      .map((h) => document.getElementById(h.slice(1)))
+      .filter(Boolean);
+
+    if ('IntersectionObserver' in window && spyTargets.length) {
+      const visible = new Map();
+
+      const spy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => visible.set(entry.target.id, entry.isIntersecting));
+
+          const currentId = Array.from(visible.entries()).find(([, v]) => v);
+          if (currentId) {
+            const id = '#' + currentId[0];
+            if (window.location.hash !== id) {
+              history.replaceState(null, '', id);
+            }
+            setActiveNav(id);
+          } else if (window.scrollY < window.innerHeight * 0.5) {
+            history.replaceState(null, '', window.location.pathname);
+            setActiveNav('');
+          }
+        },
+        { rootMargin: '-35% 0px -55% 0px' }
+      );
+
+      spyTargets.forEach((t) => spy.observe(t));
+    }
+  }
+
   /* ---------- Mobile navigation ---------- */
   const burger = document.querySelector('.burger');
   const mobileNav = document.querySelector('.mobile-nav');
