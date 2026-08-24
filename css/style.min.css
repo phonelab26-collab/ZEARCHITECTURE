@@ -146,7 +146,7 @@ button:focus-visible {
   position: relative;
   isolation: isolate;
   padding: 0.5rem 0.9rem;
-  transition: color 0.35s var(--ease);
+  transition: color 0.3s var(--ease);
 }
 
 /* Au-dessus du hero (header transparent) : rectangle blanc, texte noir */
@@ -155,16 +155,15 @@ button:focus-visible {
   --nav-fill-text: var(--color-dark);
 }
 
-/* Rectangle plein qui descend du haut au survol */
+/* Rectangle plein qui descend (effet rideau net) */
 .main-nav a.nav-link::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
   background: var(--nav-fill);
-  transform: scaleY(0);
-  transform-origin: top center;
-  transition: transform 0.4s var(--ease);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.4s var(--ease);
 }
 
 .main-nav a.nav-link:hover,
@@ -176,7 +175,7 @@ button:focus-visible {
 .main-nav a.nav-link:hover::before,
 .main-nav a.nav-link:focus-visible::before,
 .main-nav a.nav-link.is-active::before {
-  transform: scaleY(1);
+  clip-path: inset(0 0 0% 0);
 }
 
 /* Lang switch */
