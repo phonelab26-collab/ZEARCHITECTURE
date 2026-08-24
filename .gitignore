@@ -1,6 +1,11 @@
 # macOS
 .DS_Store
 
+# Secrets / configuration locale
+.env
+.env.*
+!.env.example
+
 # Projet séparé (Flutter) — ne pas inclure
 Animalo/
 Animalo.worktrees/
