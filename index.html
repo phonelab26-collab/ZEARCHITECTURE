@@ -81,10 +81,10 @@
           <span data-i18n="home.hero.meta1">Architecture & design d'intérieur</span>
           <span data-i18n="home.hero.meta2">Basé à Mohammedia</span>
         </div>
-        <h1 class="hero-title reveal reveal-delay-1">
-          <span class="line" data-i18n="home.hero.l1">Concevoir</span>
-          <span class="line line--muted" data-i18n="home.hero.l2">des espaces</span>
-          <span class="line" data-i18n="home.hero.l3">qui inspirent</span>
+        <h1 class="hero-title">
+          <span class="line"><span class="line-inner" data-i18n="home.hero.l1">Concevoir</span></span>
+          <span class="line line--muted"><span class="line-inner" data-i18n="home.hero.l2">des espaces</span></span>
+          <span class="line"><span class="line-inner" data-i18n="home.hero.l3">qui inspirent</span></span>
         </h1>
       </div>
 
@@ -96,12 +96,85 @@
       <p class="reveal" data-i18n="home.statement">L'architecture n'est pas une question de forme, mais de lumière, d'espace et de la manière dont la vie s'y déploie.</p>
     </section>
 
+    <!-- ======================= Journal ======================= -->
+    <section class="section" id="journal">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="label">01 — <span data-i18n="home.journal.label">Journal</span></span>
+            <h2 style="margin-top:.9rem" data-i18n="home.journal.title">Le studio, en ce moment.</h2>
+          </div>
+          <div class="journal-controls">
+            <span class="journal-counter"><span data-journal-current>01</span><em>/</em>03</span>
+            <button class="journal-nav-btn" type="button" data-journal-prev aria-label="Actualité précédente" data-i18n-attr="aria-label:home.journal.prev">
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M6 1L1 6l5 5M1 6h16" stroke="currentColor" stroke-width="1.2"/></svg>
+            </button>
+            <button class="journal-nav-btn" type="button" data-journal-next aria-label="Actualité suivante" data-i18n-attr="aria-label:home.journal.next">
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="none" aria-hidden="true"><path d="M12 1l5 5-5 5M17 6H1" stroke="currentColor" stroke-width="1.2"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="journal-track reveal" tabindex="0" role="region" aria-label="Journal du studio" data-i18n-attr="aria-label:home.journal.region">
+          <article class="journal-card">
+            <a href="projets/grain-de-cafe.html" class="journal-link">
+              <div class="journal-media">
+                <img loading="lazy" src="assets/images/projets/grain-de-cafe/grain-de-cafe-1.jpg" alt="Grain de Café — chantier" />
+              </div>
+              <div class="journal-body">
+                <div class="journal-top">
+                  <span class="label" data-i18n="proj.1.cat">Intérieur</span>
+                  <span class="journal-status" data-i18n="proj.1.status">En cours</span>
+                </div>
+                <h3 data-i18n="proj.1.name">Grain de Café</h3>
+                <p class="journal-loc" data-i18n="proj.1.loc">Mansouria, Mohammedia</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="journal-card">
+            <a href="projets/sport-et-loisirs.html" class="journal-link">
+              <div class="journal-media">
+                <img loading="lazy" src="assets/images/projets/sport-et-loisirs/sport-et-loisirs-1.jpg" alt="Sport et Loisirs — avancement" />
+              </div>
+              <div class="journal-body">
+                <div class="journal-top">
+                  <span class="label" data-i18n="proj.2.cat">Tertiaire</span>
+                  <span class="journal-status" data-i18n="proj.2.status">En cours</span>
+                </div>
+                <h3 data-i18n="proj.2.name">Sport et Loisirs</h3>
+                <p class="journal-loc" data-i18n="proj.2.loc">Casablanca</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="journal-card">
+            <a href="projets/cafe-la-zone.html" class="journal-link">
+              <div class="journal-media">
+                <img loading="lazy" src="assets/images/hero.svg" alt="Café La Zone — avancement" />
+              </div>
+              <div class="journal-body">
+                <div class="journal-top">
+                  <span class="label" data-i18n="proj.3.cat">Intérieur</span>
+                  <span class="journal-status" data-i18n="proj.3.status">En cours</span>
+                </div>
+                <h3 data-i18n="proj.3.name">Café La Zone</h3>
+                <p class="journal-loc" data-i18n="proj.3.loc">Bernoussi, Casablanca</p>
+              </div>
+            </a>
+          </article>
+        </div>
+
+        <div class="journal-progress" aria-hidden="true"><span class="bar"></span></div>
+      </div>
+    </section>
+
     <!-- ======================= Selected works ======================= -->
     <section class="section">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="label">01 — <span data-i18n="home.section.projects.label">Travaux choisis</span></span>
+            <span class="label">02 — <span data-i18n="home.section.projects.label">Travaux choisis</span></span>
             <h2 style="margin-top:.9rem">ZE Architecture</h2>
           </div>
           <a href="projets.html" class="link-arrow" data-i18n="home.section.projects.link">Tous les projets</a>
@@ -109,8 +182,11 @@
 
         <div class="projects-grid">
           <a href="projets/grain-de-cafe.html" class="project-card project-card--wide reveal">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.1.cat">Intérieur</span>
+              <span class="project-num">01</span>
+            </div>
             <div class="project-media">
-              <span class="project-index">01</span>
               <img loading="lazy" src="assets/images/projets/grain-de-cafe/grain-de-cafe-1.jpg" alt="Grain de Café" />
             </div>
             <div class="project-info">
@@ -120,8 +196,11 @@
           </a>
 
           <a href="projets/sport-et-loisirs.html" class="project-card reveal reveal-delay-1">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.2.cat">Tertiaire</span>
+              <span class="project-num">02</span>
+            </div>
             <div class="project-media">
-              <span class="project-index">02</span>
               <img loading="lazy" src="assets/images/projets/sport-et-loisirs/sport-et-loisirs-1.jpg" alt="Sport et Loisirs" />
             </div>
             <div class="project-info">
@@ -131,8 +210,11 @@
           </a>
 
           <a href="projets/cafe-la-zone.html" class="project-card reveal reveal-delay-2">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.3.cat">Intérieur</span>
+              <span class="project-num">03</span>
+            </div>
             <div class="project-media">
-              <span class="project-index">03</span>
               <img loading="lazy" src="assets/images/hero.svg" alt="Café La Zone" />
             </div>
             <div class="project-info">
@@ -152,7 +234,7 @@
             <img loading="lazy" src="assets/images/about.svg" alt="Le cabinet ZE Architecture" />
           </div>
           <div class="reveal reveal-delay-1">
-            <span class="label" style="display:block;margin-bottom:1.1rem">03 — <span data-i18n="home.about.label">Le cabinet</span></span>
+            <span class="label" style="display:block;margin-bottom:1.1rem">04 — <span data-i18n="home.about.label">Le cabinet</span></span>
             <h2 data-i18n="home.about.title">Architecture & design d'intérieur, pensés ensemble.</h2>
             <div class="body">
               <p data-i18n="home.about.p1">ZE Architecture est un cabinet fondé sur la conviction qu'un bâtiment doit répondre à son contexte, à son usage et à ceux qui le vivent au quotidien.</p>
@@ -169,7 +251,7 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="label">02 — <span data-i18n="home.cap.label">Expertises</span></span>
+            <span class="label">03 — <span data-i18n="home.cap.label">Expertises</span></span>
             <h2 style="margin-top:.9rem" data-i18n="home.cap.title">De l'idée à la réalisation</h2>
           </div>
         </div>

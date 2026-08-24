@@ -5,12 +5,12 @@
 
 :root {
   --color-bg: #ffffff;
-  --color-ink: #111111;
-  --color-muted: #6f6f6f;
-  --color-line: #e4e4e4;
-  --color-soft: #f5f5f3;
-  --color-dark: #0d0d0d;
-  --color-dark-soft: #1a1a1a;
+  --color-ink: #000000;
+  --color-muted: #737373;
+  --color-line: #e6e6e6;
+  --color-soft: #f4f4f4;
+  --color-dark: #000000;
+  --color-dark-soft: #141414;
   --font-sans: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --maxw: 1480px;
@@ -348,15 +348,39 @@ button:focus-visible {
 }
 
 .hero-title {
-  font-size: clamp(2.8rem, 9vw, 8.5rem);
+  font-size: clamp(3rem, 11.5vw, 11rem);
   font-weight: 300;
-  letter-spacing: -0.03em;
-  line-height: 0.98;
+  letter-spacing: -0.04em;
+  line-height: 0.94;
   max-width: none;
 }
 
 .hero-title .line {
   display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* Révélation ligne par ligne, façon manifeste */
+.hero-title .line-inner {
+  display: inline-block;
+  transform: translateY(118%);
+  animation: lineUp 1.15s var(--ease) forwards;
+}
+
+.hero-title .line:nth-child(2) .line-inner {
+  animation-delay: 0.14s;
+}
+
+.hero-title .line:nth-child(3) .line-inner {
+  animation-delay: 0.28s;
+}
+
+@keyframes lineUp {
+  to {
+    transform: translateY(0);
+  }
 }
 
 .hero-title .line--muted {
@@ -515,17 +539,31 @@ button:focus-visible {
   filter: saturate(1);
 }
 
-.project-index {
-  position: absolute;
-  top: 1rem;
-  left: 1.25rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.25em;
-  color: rgba(255, 255, 255, 0.9);
-  background: rgba(13, 13, 13, 0.35);
-  backdrop-filter: blur(4px);
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
+.project-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.project-cat,
+.project-num {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.project-cat {
+  color: var(--color-ink);
+}
+
+.project-num {
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .project-info {
@@ -548,6 +586,158 @@ button:focus-visible {
   text-transform: uppercase;
   color: var(--color-muted);
   text-align: right;
+}
+
+/* ---------- Journal (carrousel éditorial) ---------- */
+.journal-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.journal-counter {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.journal-counter em {
+  font-style: normal;
+  opacity: 0.45;
+  margin: 0 0.4em;
+}
+
+.journal-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  background: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-ink);
+  transition: background 0.35s var(--ease), color 0.35s var(--ease),
+    opacity 0.3s var(--ease), border-color 0.35s var(--ease);
+}
+
+.journal-nav-btn:hover:not(:disabled) {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.journal-nav-btn:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.journal-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(72vw, 680px);
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 0.5rem;
+}
+
+.journal-track::-webkit-scrollbar {
+  display: none;
+}
+
+.journal-card {
+  scroll-snap-align: start;
+}
+
+.journal-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.journal-media {
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--color-soft);
+}
+
+.journal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+
+.journal-card:hover .journal-media img {
+  transform: scale(1.05);
+}
+
+.journal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-top: 1.2rem;
+}
+
+.journal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.journal-body h3 {
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.journal-loc {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--color-muted);
+}
+
+.journal-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.journal-status::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.journal-progress {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  height: 1px;
+  background: var(--color-line);
+  overflow: hidden;
+}
+
+.journal-progress .bar {
+  display: block;
+  height: 100%;
+  background: var(--color-ink);
+  transform-origin: left;
+  transform: scaleX(0.34);
+  transition: transform 0.25s ease-out;
 }
 
 /* ---------- About teaser ---------- */
@@ -909,6 +1099,17 @@ button:focus-visible {
 .filter-bar button.is-active::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+.filter-count {
+  margin-left: auto;
+  align-self: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* ============================================================
@@ -1483,6 +1684,28 @@ button:focus-visible {
 @media (max-width: 768px) {
   .projects-grid {
     display: block;
+  }
+
+  .journal-track {
+    grid-auto-columns: 86vw;
+  }
+
+  .journal-controls {
+    gap: 0.9rem;
+  }
+
+  .journal-nav-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .section-head .journal-counter {
+    display: none;
+  }
+
+  .filter-count {
+    margin-left: 0;
+    width: 100%;
   }
 
   .project-card + .project-card {

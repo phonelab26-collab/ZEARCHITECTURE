@@ -23,6 +23,13 @@ const I18N = {
     /* Accueil — Statement */
     'home.statement': 'L\u2019architecture n\u2019est pas une question de forme, mais de lumière, d\u2019espace et de la manière dont la vie s\u2019y déploie.',
 
+    /* Accueil — Journal */
+    'home.journal.label': 'Journal',
+    'home.journal.title': 'Le studio, en ce moment.',
+    'home.journal.prev': 'Actualité précédente',
+    'home.journal.next': 'Actualité suivante',
+    'home.journal.region': 'Journal du studio',
+
     /* Accueil — Projets */
     'home.section.projects.label': 'Travaux choisis',
     'home.section.projects.link': 'Tous les projets',
@@ -59,6 +66,8 @@ const I18N = {
     'proj.filter.cultural': 'Culturel',
     'proj.filter.tertiary': 'Tertiaire',
     'proj.filter.interior': 'Intérieur',
+    'proj.count.one': 'projet',
+    'proj.count.many': 'projets',
 
     'proj.1.name': 'Grain de Café',
     'proj.1.cat': 'Intérieur',
@@ -190,6 +199,13 @@ const I18N = {
     /* Accueil — Statement */
     'home.statement': 'Architecture is not about form, but about light, space and the way life unfolds within them.',
 
+    /* Accueil — Journal */
+    'home.journal.label': 'Journal',
+    'home.journal.title': 'The studio, right now.',
+    'home.journal.prev': 'Previous entry',
+    'home.journal.next': 'Next entry',
+    'home.journal.region': 'Studio journal',
+
     /* Accueil — Projets */
     'home.section.projects.label': 'Selected works',
     'home.section.projects.link': 'All projects',
@@ -226,6 +242,8 @@ const I18N = {
     'proj.filter.cultural': 'Cultural',
     'proj.filter.tertiary': 'Commercial',
     'proj.filter.interior': 'Interiors',
+    'proj.count.one': 'project',
+    'proj.count.many': 'projects',
 
     'proj.1.name': 'Grain de Café',
     'proj.1.cat': 'Interiors',

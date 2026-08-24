@@ -1,7 +1,37 @@
 # SUIVI DU PROJET — SITE ZE ARCHITECTURE
 
-> Dernière mise à jour : 17 août 2026
+> Dernière mise à jour : 24 août 2026
 > Ce fichier sert de mémoire. Le lire en début de session pour reprendre où on en est.
+
+---
+
+## 0. REFONTE ESTHÉTIQUE « ZAHA » (24 août 2026)
+
+Refonte du langage visuel inspirée du site zha.com (inspiration design uniquement —
+aucun texte/image/logo ZHA copié). Zineb est fan de Zaha Hadid.
+
+- **Hero manifeste** : titre en 3 lignes géantes empilées (jusqu'à 11vw),
+  révélation ligne par ligne au chargement (`line-inner` + keyframes `lineUp`).
+- **Palette monochrome durcie** : `--color-ink: #000`, `--color-dark: #000`,
+  gris neutres froids, hairlines `#e6e6e6`.
+- **Section Journal** (nouvelle, home) : carrousel horizontal scroll-snap avec
+  compteur « 01 / 03 », flèches rondes, barre de progression fine.
+  Alimentée par les 3 projets réels (statuts « En cours »).
+- **Numérotation éditoriale** des sections home : 01 Journal · 02 Travaux choisis
+  · 03 Expertises · 04 Le cabinet (corrige l'ancien ordre incohérent).
+- **Cartes projets** : la pastille flottante `.project-index` est remplacée par un
+  en-tête `.project-head` (catégorie à gauche, numéro à droite, filet dessous)
+  AU-DESSUS de l'image, façon grille ZHA.
+- **Page Projets** : compteur de résultats dans la barre de filtres
+  (`#visible-count` + suffixe FR/EN, mis à jour au filtrage et au changement de langue).
+- **i18n** : nouvelles clés `home.journal.*` et `proj.count.one/many` (FR/EN).
+  Nouvel événement DOM `lang:applied` émis par `applyLang()` pour resynchroniser
+  les compteurs.
+- **Minifiés** : `style.min.css` / `main.min.js` / `i18n.min.js` régénérés
+  (copie des sources — pas d'outillage minification dispo hors workspace).
+
+Fichiers touchés : `css/style.css(+min)`, `index.html`, `projets.html`,
+`js/main.js(+min)`, `js/i18n.js(+min)`.
 
 ---
 

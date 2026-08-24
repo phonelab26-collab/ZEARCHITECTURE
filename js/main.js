@@ -45,6 +45,9 @@
       const key = btn.dataset.filterKey;
       if (dict[key]) btn.textContent = dict[key];
     });
+
+    // Notifie les modules (compteurs, carrousel) que la langue a changé
+    document.dispatchEvent(new CustomEvent('lang:applied', { detail: { lang } }));
   }
 
   function setLang(lang) {
@@ -181,6 +184,76 @@
         });
       });
     });
+  }
+
+  /* ---------- Helper ---------- */
+  function pad(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  /* ---------- Journal carousel (accueil) ---------- */
+  const journalTrack = document.querySelector('.journal-track');
+  if (journalTrack) {
+    const cards = Array.from(journalTrack.querySelectorAll('.journal-card'));
+    const prevBtn = document.querySelector('[data-journal-prev]');
+    const nextBtn = document.querySelector('[data-journal-next]');
+    const currentEl = document.querySelector('[data-journal-current]');
+    const barEl = document.querySelector('.journal-progress .bar');
+
+    function updateJournal() {
+      const max = journalTrack.scrollWidth - journalTrack.clientWidth;
+      const ratio = max > 0 ? journalTrack.scrollLeft / max : 1;
+      const idx = Math.round(ratio * (cards.length - 1));
+
+      if (currentEl) currentEl.textContent = pad(idx + 1);
+      if (barEl) barEl.style.transform = 'scaleX(' + (max > 0 ? ratio : 1) + ')';
+      if (prevBtn) prevBtn.disabled = journalTrack.scrollLeft <= 2;
+      if (nextBtn) nextBtn.disabled = journalTrack.scrollLeft >= max - 2;
+    }
+
+    function step(dir) {
+      const first = journalTrack.querySelector('.journal-card');
+      if (!first) return;
+      const gap = parseFloat(getComputedStyle(journalTrack).columnGap) || 0;
+      journalTrack.scrollBy({
+        left: dir * (first.getBoundingClientRect().width + gap),
+        behavior: 'smooth'
+      });
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => step(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => step(1));
+    journalTrack.addEventListener('scroll', () => requestAnimationFrame(updateJournal), { passive: true });
+    window.addEventListener('resize', updateJournal);
+    updateJournal();
+  }
+
+  /* ---------- Compteur de projets visibles (page Projets) ---------- */
+  const visibleCountEl = document.getElementById('visible-count');
+  if (visibleCountEl) {
+    const suffixEl = document.getElementById('visible-suffix');
+
+    function countVisible() {
+      return Array.from(document.querySelectorAll('.project-card'))
+        .filter((card) => card.style.display !== 'none').length;
+    }
+
+    function renderVisibleCount() {
+      const n = countVisible();
+      visibleCountEl.textContent = pad(n);
+      if (suffixEl) {
+        const lang = ['fr', 'en'].includes(html.lang) ? html.lang : 'fr';
+        const dict = I18N[lang] || I18N.fr;
+        suffixEl.textContent = n > 1 ? dict['proj.count.many'] : dict['proj.count.one'];
+      }
+    }
+
+    document.querySelectorAll('.filter-bar button').forEach((btn) => {
+      btn.addEventListener('click', () => setTimeout(renderVisibleCount, 0));
+    });
+
+    document.addEventListener('lang:applied', renderVisibleCount);
+    renderVisibleCount();
   }
 
   /* ---------- Contact form (validation + envoi FormSubmit) ---------- */
