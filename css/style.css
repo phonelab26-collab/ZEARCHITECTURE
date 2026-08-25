@@ -132,7 +132,7 @@ button:focus-visible {
 
 .logo img {
   display: block;
-  height: clamp(22px, 2.4vw, 30px);
+  height: clamp(18px, 1.8vw, 22px);
   width: auto;
 }
 
@@ -447,7 +447,7 @@ button:focus-visible {
 
 /* Page hero (interior pages) */
 .page-hero {
-  padding-top: calc(5.5rem + 4vw);
+  padding-top: calc(7.5rem + 5vw);
   padding-bottom: clamp(2.5rem, 6vw, 5rem);
   border-bottom: 1px solid var(--color-line);
   background: var(--color-bg);
