@@ -130,6 +130,17 @@ button:focus-visible {
   font-weight: 300;
 }
 
+.logo img {
+  display: block;
+  height: clamp(22px, 2.4vw, 30px);
+  width: auto;
+}
+
+/* Logo noir sur transparent : inversé tant que le header est posé sur le hero sombre */
+.site-header[data-theme='dark']:not(.is-solid) .logo img {
+  filter: invert(1);
+}
+
 .main-nav {
   display: flex;
   align-items: center;

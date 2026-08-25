@@ -27,14 +27,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.min.css" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' fill='white' text-anchor='middle' font-weight='bold'%3EZE%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/png" href="assets/images/logo.png" />
 </head>
 <body>
 
   <!-- ======================= Navigation ======================= -->
   <header class="site-header">
     <div class="container">
-      <a href="index.html" class="logo">ZE<span>Architecture</span></a>
+      <a href="index.html" class="logo"><img src="assets/images/logo.png" alt="ZE Architecture" /></a>
 
       <nav class="main-nav" aria-label="Navigation principale">
         <a href="index.html" class="nav-link" data-i18n="nav.home">Accueil</a>
@@ -86,7 +86,7 @@
         <button data-filter="cultural" data-filter-key="proj.filter.cultural">Culturel</button>
         <button data-filter="tertiary" data-filter-key="proj.filter.tertiary">Tertiaire</button>
         <button data-filter="interior" data-filter-key="proj.filter.interior">Intérieur</button>
-        <span class="filter-count"><span id="visible-count">03</span> <span id="visible-suffix" data-i18n="proj.count.many">projets</span></span>
+        <span class="filter-count"><span id="visible-count">17</span> <span id="visible-suffix" data-i18n="proj.count.many">projets</span></span>
       </div>
     </div>
 
@@ -95,11 +95,229 @@
       <div class="container">
         <div class="projects-grid">
 
-          <a href="projets/grain-de-cafe.html" class="project-card project-card--wide reveal" data-cat="interior">
+          <a href="projets/villa-mansbay.html" class="project-card project-card--wide reveal" data-cat="housing">
             <div class="project-head">
-              <span class="project-cat" data-i18n="proj.1.cat">Intérieur</span>
+              <span class="project-cat" data-i18n="proj.1.cat">Résidentiel</span>
               <span class="project-num">01</span>
             </div>
+            <div class="project-media">
+              <img loading="lazy" src="assets/images/projets/villa-mansbay/villa-mansbay-1.jpg" alt="Villa Mansbay" />
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="proj.1.name">Villa Mansbay</h3>
+              <span class="meta"><span data-i18n="proj.1.loc">Mohammedia</span> · <span data-i18n="proj.1.year">2026</span></span>
+            </div>
+          </a>
+          <a href="projets/grain-de-cafe.html" class="project-card reveal reveal-delay-1" data-cat="interior">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.2.cat">Intérieur</span>
+              <span class="project-num">02</span>
+            </div>
+            <div class="project-media">
+              <img loading="lazy" src="assets/images/projets/grain-de-cafe/grain-de-cafe-1.jpg" alt="Grain de Café" />
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="proj.2.name">Grain de Café</h3>
+              <span class="meta"><span data-i18n="proj.2.loc">Orchidées Mansiman, Mohammedia</span> · <span data-i18n="proj.2.year">2026</span></span>
+            </div>
+          </a>
+          <a href="projets/resto-la-boheme.html" class="project-card reveal reveal-delay-2" data-cat="interior">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.3.cat">Intérieur</span>
+              <span class="project-num">03</span>
+            </div>
+            <div class="project-media">
+              <img loading="lazy" src="assets/images/projets/resto-la-boheme/resto-la-boheme-1.jpg" alt="Resto La Bohème" />
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="proj.3.name">Resto La Bohème</h3>
+              <span class="meta"><span data-i18n="proj.3.loc">Mohammedia</span> · <span data-i18n="proj.3.year">2025</span></span>
+            </div>
+          </a>
+          <a href="projets/cafe-ontario.html" class="project-card reveal reveal-delay-0" data-cat="interior">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.4.cat">Intérieur</span>
+              <span class="project-num">04</span>
+            </div>
+            <div class="project-media">
+              <img loading="lazy" src="assets/images/projets/cafe-ontario/cafe-ontario-1.jpg" alt="Café Ontario" />
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="proj.4.name">Café Ontario</h3>
+              <span class="meta"><span data-i18n="proj.4.loc">Mohammedia</span> · <span data-i18n="proj.4.year">2025</span></span>
+            </div>
+          </a>
+          <a href="projets/cafe-la-zone.html" class="project-card reveal reveal-delay-1" data-cat="interior">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.5.cat">Intérieur</span>
+              <span class="project-num">05</span>
+            </div>
+            <div class="project-media">
+              <img loading="lazy" src="assets/images/projets/cafe-la-zone/cafe-la-zone-1.jpg" alt="Café La Zone" />
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="proj.5.name">Café La Zone</h3>
+              <span class="meta"><span data-i18n="proj.5.loc">Bernoussi, Casablanca</span> · <span data-i18n="proj.5.year">2025</span></span>
+            </div>
+          </a>
+          <a href="projets/cabinet-orl.html" class="project-card reveal reveal-delay-2" data-cat="tertiary">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.6.cat">Santé</span>
+              <span class="project-num">06</span>
+            </div>
+            <div class="project-media">
+              <img loading="lazy" src="assets/images/projets/cabinet-orl/cabinet-orl-1.jpg" alt="Cabinet ORL" />
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="proj.6.name">Cabinet ORL</h3>
+              <span class="meta"><span data-i18n="proj.6.loc">Maroc</span> · <span data-i18n="proj.6.year">2023</span></span>
+            </div>
+          </a>
+          <a href="projets/kitchen-mansouria.html" class="project-card reveal reveal-delay-0" data-cat="interior">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.7.cat">Intérieur</span>
+              <span class="project-num">07</span>
+            </div>
+            <div class="project-media">
+              <img loading="lazy" src="assets/images/projets/kitchen-mansouria/kitchen-mansouria-1.jpg" alt="Kitchen Mansouria" />
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="proj.7.name">Kitchen Mansouria</h3>
+              <span class="meta"><span data-i18n="proj.7.loc">Mansouria, Mohammedia</span> · <span data-i18n="proj.7.year">2026</span></span>
+            </div>
+          </a>
+          <a href="projets/airbnb-marius-boyer.html" class="project-card reveal reveal-delay-1" data-cat="interior">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.8.cat">Intérieur</span>
+              <span class="project-num">08</span>
+            </div>
+            <div class="project-media">
+              <img loading="lazy" src="assets/images/projets/airbnb-marius-boyer/airbnb-marius-boyer-1.jpg" alt="Appartement Marius Boyer" />
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="proj.8.name">Appartement Marius Boyer</h3>
+              <span class="meta"><span data-i18n="proj.8.loc">Casablanca</span> · <span data-i18n="proj.8.year">2025</span></span>
+            </div>
+          </a>
+          <a href="projets/sport-et-loisirs.html" class="project-card reveal reveal-delay-2" data-cat="tertiary">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.9.cat">Tertiaire</span>
+              <span class="project-num">09</span>
+            </div>
+            <div class="project-media">
+              <img loading="lazy" src="assets/images/projets/sport-et-loisirs/sport-et-loisirs-1.jpg" alt="Sport et Loisirs" />
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="proj.9.name">Sport et Loisirs</h3>
+              <span class="meta"><span data-i18n="proj.9.loc">Casablanca</span> · <span data-i18n="proj.9.year">2026</span></span>
+            </div>
+          </a>
+          <a href="projets/villa-harhoura.html" class="project-card reveal reveal-delay-0" data-cat="housing">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.10.cat">Résidentiel</span>
+              <span class="project-num">10</span>
+            </div>
+            <div class="project-media">
+              <img loading="lazy" src="assets/images/projets/villa-harhoura/villa-harhoura-1.jpg" alt="Villa Harhoura" />
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="proj.10.name">Villa Harhoura</h3>
+              <span class="meta"><span data-i18n="proj.10.loc">Harhoura, Rabat</span> · <span data-i18n="proj.10.year">2026</span></span>
+            </div>
+          </a>
+          <a href="projets/villa-garden-paradise.html" class="project-card reveal reveal-delay-1" data-cat="housing">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.11.cat">Résidentiel</span>
+              <span class="project-num">11</span>
+            </div>
+            <div class="project-media">
+              <img loading="lazy" src="assets/images/projets/villa-garden-paradise/villa-garden-paradise-1.jpg" alt="Villa Garden Paradise" />
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="proj.11.name">Villa Garden Paradise</h3>
+              <span class="meta"><span data-i18n="proj.11.loc">Mansouria, Mohammedia</span> · <span data-i18n="proj.11.year">2026</span></span>
+            </div>
+          </a>
+          <a href="projets/immeuble-benslimane.html" class="project-card reveal reveal-delay-2" data-cat="housing">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.12.cat">Résidentiel</span>
+              <span class="project-num">12</span>
+            </div>
+            <div class="project-media">
+              <img loading="lazy" src="assets/images/projets/immeuble-benslimane/immeuble-benslimane-1.jpg" alt="Immeuble R+2 Ben Slimane" />
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="proj.12.name">Immeuble R+2 Ben Slimane</h3>
+              <span class="meta"><span data-i18n="proj.12.loc">Ben Slimane</span> · <span data-i18n="proj.12.year">2026</span></span>
+            </div>
+          </a>
+          <a href="projets/immeuble-bouskoura.html" class="project-card reveal reveal-delay-0" data-cat="housing">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.13.cat">Résidentiel</span>
+              <span class="project-num">13</span>
+            </div>
+            <div class="project-media">
+              <img loading="lazy" src="assets/images/projets/immeuble-bouskoura/immeuble-bouskoura-1.jpg" alt="Immeuble R+4 Bouskoura" />
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="proj.13.name">Immeuble R+4 Bouskoura</h3>
+              <span class="meta"><span data-i18n="proj.13.loc">Bouskoura, Casablanca</span> · <span data-i18n="proj.13.year">2026</span></span>
+            </div>
+          </a>
+          <a href="projets/villa-almaz.html" class="project-card reveal reveal-delay-1" data-cat="housing">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.14.cat">Résidentiel</span>
+              <span class="project-num">14</span>
+            </div>
+            <div class="project-media">
+              <img loading="lazy" src="assets/images/projets/villa-almaz/villa-almaz-1.jpg" alt="Villa Almaz" />
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="proj.14.name">Villa Almaz</h3>
+              <span class="meta"><span data-i18n="proj.14.loc">Casablanca</span> · <span data-i18n="proj.14.year">2026</span></span>
+            </div>
+          </a>
+          <a href="projets/villa-david.html" class="project-card reveal reveal-delay-2" data-cat="housing">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.15.cat">Résidentiel</span>
+              <span class="project-num">15</span>
+            </div>
+            <div class="project-media">
+              <img loading="lazy" src="assets/images/projets/villa-david/villa-david-1.jpg" alt="Villa David" />
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="proj.15.name">Villa David</h3>
+              <span class="meta"><span data-i18n="proj.15.loc">Mohammedia</span> · <span data-i18n="proj.15.year">2026</span></span>
+            </div>
+          </a>
+          <a href="projets/centre-estivage.html" class="project-card reveal reveal-delay-0" data-cat="tertiary">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.16.cat">Master plan</span>
+              <span class="project-num">16</span>
+            </div>
+            <div class="project-media">
+              <img loading="lazy" src="assets/images/projets/centre-estivage/centre-estivage-1.jpg" alt="Centre Estivage El Jadida" />
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="proj.16.name">Centre Estivage El Jadida</h3>
+              <span class="meta"><span data-i18n="proj.16.loc">El Jadida</span> · <span data-i18n="proj.16.year">2026</span></span>
+            </div>
+          </a>
+          <a href="projets/school.html" class="project-card reveal reveal-delay-1" data-cat="cultural">
+            <div class="project-head">
+              <span class="project-cat" data-i18n="proj.17.cat">Éducation</span>
+              <span class="project-num">17</span>
+            </div>
+            <div class="project-media">
+              <img loading="lazy" src="assets/images/projets/school/school-1.jpg" alt="Groupe Scolaire" />
+            </div>
+            <div class="project-info">
+              <h3 data-i18n="proj.17.name">Groupe Scolaire</h3>
+              <span class="meta"><span data-i18n="proj.17.loc">Maroc</span> · <span data-i18n="proj.17.year">2026</span></span>
+            </div>
+          </a>
+
+        </div>
             <div class="project-media">
               <img loading="lazy" src="assets/images/projets/grain-de-cafe/grain-de-cafe-1.jpg" alt="Grain de Café" />
             </div>
