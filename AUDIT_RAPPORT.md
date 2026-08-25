@@ -1,4 +1,9 @@
 # AUDIT COMPLET - ZE ARCHITECTURE
+
+> ⚠️ **DOCUMENT OBSOLÈTE (07/08/2026)** — Conservé pour référence historique uniquement.
+> La structure décrite ici (7 projets SVG, pages manquantes, contact fictif) n'existe plus.
+> Voir `SUIVI.md` pour l'état réel du site et l'entrée du 25/08/2026 (correctifs d'audit).
+
 ## Rapport d'analyse et propositions d'amélioration
 
 **Date:** Août 2026  

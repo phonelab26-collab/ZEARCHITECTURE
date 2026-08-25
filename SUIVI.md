@@ -1,9 +1,42 @@
 # SUIVI DU PROJET — SITE ZE ARCHITECTURE
 
-> Dernière mise à jour : 24 août 2026
+> Dernière mise à jour : 25 août 2026
 > Ce fichier sert de mémoire. Le lire en début de session pour reprendre où on en est.
 
 ---
+
+## 0 quater. CORRECTIFS D'AUDIT — HYGIÈNE, SEO, PERF, I18N (25 août 2026)
+
+Audit complet lecture-seule puis correctifs « chirurgicaux » appliqués :
+
+- **Git** : `.chrome-tmp/` (634 fichiers de profil Chrome, ~160 Mo) sorti du dépôt
+  (`git rm -r --cached`) et ajouté au `.gitignore`. ⚠️ Il reste dans l'HISTORIQUE Git
+  (pack ~64 Mo) — si besoin un jour : filtrage d'historique (`git filter-repo`), sinon on ignore.
+- **Domaine** : `zearchitecture.fr` / `www` ne résolvent pas (DNS inexistant). Tous les
+  canonicals, og:url, twitter:image, sitemap.xml (21 URLs), robots.txt ET le champ
+  `_next` du formulaire pointent désormais vers **https://zearchitecture.vercel.app**.
+  🔁 **Quand le domaine sera branché** : find/replace global
+  `zearchitecture.vercel.app` → `www.zearchitecture.fr` dans *.html, sitemap.xml, robots.txt.
+- **og:image** : nouveau `assets/images/og-image.jpg` 1200×630 (181 Ko, recadrée de la
+  villa Mansbay via sips). Remplace `hero.svg` (SVG non supporté par FB/X/WhatsApp)
+  sur index, projets, a-propos, contact. Les fiches projet gardent leur propre photo.
+- **Images** : PNG brut portrait 2,3 Mo supprimé (0 référence ; l'optimisé reste).
+  7 photos > 420 Ko converties en **WebP q72** (cwebp) : 3,5 Mo → 2,0 Mo environ,
+  ex cafe-ontario-1 548→329 Ko. Références .jpg→.webp mises à jour dans 6 HTML.
+  Reste une piste : convertir TOUT le catalogue en WebP (grosse marge de gain).
+- **i18n formulaire** : messages de validation traduits FR/EN — nouvelles clés
+  `form.error.name/email/message`, `form.sending`, `err404.*` (300 clés FR = 300 EN).
+  `main.js` : helper `t(key, fallback)` qui lit `I18N[lang]`.
+- **Apostrophes** : défauts HTML normalisés en apostrophe typographique
+  (`d.intérieur` → `d’intérieur`, etc.) — plus de points visibles au flash/no-JS.
+- **Page 404.html** créée (header/logo/langue réutilisés, noindex, clés err404).
+  Servie automatiquement par Vercel sur les URLs inconnues.
+- **Minification RÉELLE** : csso-cli + terser (npx) au lieu des simples copies.
+  main.min.js 13,7 Ko → 7,5 Ko. Syntaxe vérifiée (node --check).
+
+---
+
+## 0 bis. ÉTAT ANTÉRIEUR (résumés)
 
 ## 0. REFONTE ESTHÉTIQUE « ZAHA » (24 août 2026)
 
