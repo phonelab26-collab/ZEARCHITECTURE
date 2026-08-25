@@ -132,8 +132,8 @@ button:focus-visible {
 
 .logo img {
   display: block;
-  height: clamp(24px, 2.6vw, 30px);
-  width: auto;
+  width: clamp(120px, 11vw, 168px);
+  height: auto;
 }
 
 /* Logo noir sur transparent : inversé tant que le header est posé sur le hero sombre */
