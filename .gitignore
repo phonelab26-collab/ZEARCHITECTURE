@@ -1,6 +1,9 @@
 # macOS
 .DS_Store
 
+# Profil Chrome de test (jamais versionner)
+.chrome-tmp/
+
 # Secrets / configuration locale
 .env
 .env.*
