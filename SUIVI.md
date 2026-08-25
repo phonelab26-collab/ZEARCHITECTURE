@@ -35,6 +35,41 @@ Fichiers touchés : `css/style.css(+min)`, `index.html`, `projets.html`,
 
 ---
 
+## 0 ter. INTÉGRATION DU CATALOGUE RÉEL (25 août 2026)
+
+Achraf a déposé `~/Downloads/SITE WEB ZE ARCHITECTURE /` (141 fichiers, 158 Mo) :
+photos réelles de projets + logo. Tout est intégré :
+
+- **115 photos optimisées** via `sips` (max 1600px, qualité 68) → 34 Mo au total.
+  Dossiers sources à noms avec espaces parasites → import scripté avec résolution
+  insensible aux espaces (script dans /tmp, non versionné).
+- **17 projets au catalogue** (14 nouvelles fiches + 3 mises à jour), navigation
+  circulaire prev/next sur toute la chaîne. Ordre : Villa Mansbay · Grain de Café ·
+  Resto La Bohème · Café Ontario · Café La Zone · Cabinet ORL · Kitchen Mansouria ·
+  Airbnb Marius Boyer · Sport et Loisirs · Villa Harhoura · Villa Garden Paradise ·
+  Immeuble R+2 Ben Slimane · Immeuble R+4 Bouskoura · Villa Almaz · Villa David ·
+  Centre Estivage El Jadida · Groupe Scolaire.
+- **Statuts** : Livré (photos réelles), En cours (Grain de Café, Sport et Loisirs),
+  En étude (rendus 3D).
+- **Grain de Café** : lieu corrigé en « Orchidées Mansiman, Mohammedia » (validé Achraf).
+- **Logo Zineb** (`logo-transparent-noire`) : header de toutes les pages (inversé en
+  blanc sur le hero sombre via CSS filter) + favicon PNG partout.
+- **Accueil** : Journal = Grain de Café / Sport et Loisirs / Villa Mansbay ;
+  Travaux choisis = Mansbay (large) / Grain de Café / La Zone ; les 4 images des
+  Expertises utilisent désormais de vraies photos (plus aucun SVG placeholder là).
+- **i18n** : 292 clés FR = 292 EN, zéro manquante. Nouvelles clés proj.4→proj.17.
+- **projets.html** : grille de 17 cartes, filtres inchangés
+  (housing/cultural/tertiary/interior), compteur initial 17.
+- **sitemap.xml** : 21 URLs, lastmod 2026-08-25.
+- ⚠️ Lieux non précisés par Achraf : Cabinet ORL et Groupe Scolaire affichés « Maroc ».
+- Les .skp (SketchUp) des dossiers sources ne sont pas utilisables web — ignorés.
+
+Fichiers touchés : 14 nouvelles pages `projets/*.html`, 3 pages projets régénérées,
+`index.html`, `projets.html`, `a-propos.html`, `contact.html`, `js/i18n.js(+min)`,
+`css/style.css(+min)`, `sitemap.xml`, `assets/images/projets/**`, `assets/images/logo.png`.
+
+---
+
 ## 0 bis. FINITION VISUELLE (24 août 2026)
 
 Passe de polissage après la refonte Zaha :
