@@ -95,6 +95,12 @@ Passe de polissage après la refonte Zaha :
 Fichiers touchés : `index.html`, `css/style.css(+min)`, `js/main.min.js`,
 `js/i18n.min.js`, `sitemap.xml`, `.gitignore`, `opencode.json` (supprimé).
 
+
+### Cache-busting (25 août 2026)
+- Toutes les pages chargent `style.min.css?v=20260825`, `main.min.js?v=…`, `i18n.min.js?v=…`.
+- ⚠️ À CHAQUE modification de style.css / main.js / i18n.js : incrémenter `v=` dans
+  les 21 pages HTML (sinon les visiteurs voient l'ancienne version en cache).
+
 ---
 
 ## 1. ÉTAT ACTUEL DU SITE
