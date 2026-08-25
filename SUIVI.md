@@ -33,6 +33,12 @@ Audit complet lecture-seule puis correctifs « chirurgicaux » appliqués :
   Servie automatiquement par Vercel sur les URLs inconnues.
 - **Minification RÉELLE** : csso-cli + terser (npx) au lieu des simples copies.
   main.min.js 13,7 Ko → 7,5 Ko. Syntaxe vérifiée (node --check).
+- **Auth Git réparée** : le trousseau macOS contenait un `x-access-token` (créé par la
+  CLI Vercel pour un autre compte) sans droits sur phonelab26-collab/ZEARCHITECTURE,
+  utilisé en priorité par git → effacé. `gh auth setup-git` branché (compte
+  phonelab26-collab). Le push HTTPS restant bloqué après upload (interception TLS
+  locale probable) → bascule en **SSH** : clé ed25519 générée + enregistrée via
+  `gh ssh-key add`, push via git@github.com (voir ~/.ssh/config).
 
 ---
 
