@@ -132,7 +132,7 @@ button:focus-visible {
 
 .logo img {
   display: block;
-  height: clamp(15px, 1.4vw, 17px);
+  height: clamp(20px, 2vw, 24px);
   width: auto;
 }
 
