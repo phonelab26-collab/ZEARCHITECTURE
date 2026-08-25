@@ -339,6 +339,16 @@ const I18N = {
     'form.submit': 'Envoyer le message',
     'form.note': 'Les champs marqués * sont obligatoires.',
     'form.success': 'Merci ! Votre message a bien été envoyé. Nous revenons vers vous rapidement.',
+    'form.error.name': 'Veuillez entrer votre nom.',
+    'form.error.email': 'Veuillez entrer une adresse email valide.',
+    'form.error.message': 'Veuillez entrer un message.',
+    'form.sending': 'Envoi…',
+
+    /* Page 404 */
+    'err404.code': 'Erreur 404',
+    'err404.title': 'Cette page n\u2019existe pas.',
+    'err404.text': 'Le lien est peut-être rompu ou la page a été déplacée.',
+    'err404.link': 'Retour à l\u2019accueil',
 
     /* Footer */
     'footer.tag': 'Architecture & design d\u2019intérieur — Mohammedia, Maroc',
@@ -682,6 +692,16 @@ const I18N = {
     'form.submit': 'Send message',
     'form.note': 'Fields marked * are required.',
     'form.success': 'Thank you! Your message has been sent. We will get back to you shortly.',
+    'form.error.name': 'Please enter your name.',
+    'form.error.email': 'Please enter a valid email address.',
+    'form.error.message': 'Please enter a message.',
+    'form.sending': 'Sending…',
+
+    /* 404 page */
+    'err404.code': 'Error 404',
+    'err404.title': 'This page doesn\u2019t exist.',
+    'err404.text': 'The link may be broken or the page has been moved.',
+    'err404.link': 'Back to homepage',
 
     /* Footer */
     'footer.tag': 'Architecture & Interior Design — Mohammedia, Morocco',

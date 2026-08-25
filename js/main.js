@@ -330,6 +330,13 @@
 
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+    // Message localisé : lit I18N[lang] (const globale du script i18n.js), retombe sur le FR
+    function t(key, fallback) {
+      const lang = ['fr', 'en'].includes(html.lang) ? html.lang : 'fr';
+      const dict = typeof I18N !== 'undefined' ? (I18N[lang] || I18N.fr) : {};
+      return dict[key] || fallback;
+    }
+
     function showError(input, msg) {
       input.classList.add('has-error');
       let err = input.parentElement.querySelector('.error-message');
@@ -365,9 +372,9 @@
           message: () => input.value.trim() !== ''
         };
         const msgs = {
-          name: 'Veuillez entrer votre nom.',
-          email: 'Veuillez entrer une adresse email valide.',
-          message: 'Veuillez entrer un message.'
+          name: t('form.error.name', 'Veuillez entrer votre nom.'),
+          email: t('form.error.email', 'Veuillez entrer une adresse email valide.'),
+          message: t('form.error.message', 'Veuillez entrer un message.')
         };
         validateField(input, rules[input.id], msgs[input.id]);
       });
@@ -375,9 +382,9 @@
 
     form.addEventListener('submit', (e) => {
       const ok =
-        validateField(nameInput, (v) => v.trim() !== '', 'Veuillez entrer votre nom.') &&
-        validateField(emailInput, (v) => v.trim() !== '' && emailRe.test(v.trim()), 'Veuillez entrer une adresse email valide.') &&
-        validateField(messageInput, (v) => v.trim() !== '', 'Veuillez entrer un message.');
+        validateField(nameInput, (v) => v.trim() !== '', t('form.error.name', 'Veuillez entrer votre nom.')) &&
+        validateField(emailInput, (v) => v.trim() !== '' && emailRe.test(v.trim()), t('form.error.email', 'Veuillez entrer une adresse email valide.')) &&
+        validateField(messageInput, (v) => v.trim() !== '', t('form.error.message', 'Veuillez entrer un message.'));
 
       if (!ok) {
         e.preventDefault();
@@ -388,7 +395,7 @@
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Envoi…';
+        submitBtn.textContent = t('form.sending', 'Envoi…');
       }
       if (successMsg) {
         successMsg.classList.add('is-visible');

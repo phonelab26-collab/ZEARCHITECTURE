@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.zearchitecture.fr/sitemap.xml
+Sitemap: https://zearchitecture.vercel.app/sitemap.xml
