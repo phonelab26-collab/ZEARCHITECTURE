@@ -1394,6 +1394,18 @@ button:focus-visible {
   font-weight: 300;
 }
 
+/* Honeypot anti-spam : hors écran mais réellement rendu
+   (display:none est détecté par les bots) */
+.hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
 .form-success {
   display: none;
   padding: 1rem 1.2rem;

@@ -1,0 +1,23 @@
+# Secrets et fichiers de configuration locaux
+.env
+.env.*
+!.env.example
+
+# Profil Chrome de test
+.chrome-tmp/
+
+# Fichiers internes du projet (jamais exposés publiquement)
+SUIVI.md
+AUDIT_RAPPORT.md
+PROMPT_TRAVAIL.md
+SOLUTIONS_TECHNIQUES.md
+
+# Projet séparé (Flutter)
+Animalo/
+Animalo.worktrees/
+
+# Pages projets archivées
+projets/_ancien/
+
+# macOS
+.DS_Store
