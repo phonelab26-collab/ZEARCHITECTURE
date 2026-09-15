@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZE Architecture — Architecture & design d’intérieur à Mohammedia</title>
+  <title>ZE Architecture — Musée de maquettes d’architecture</title>
   <meta name="description" content="ZE Architecture — cabinet d'architecture et de design d’intérieur à Mohammedia. Conception, aménagement, réalisation et conseil pour des espaces sobres, durables et lumineux." />
   
   <!-- Canonical -->
@@ -26,15 +26,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.min.css?v=20260826" />
-  <link rel="icon" type="image/png" href="assets/images/logo.png" />
+  <link rel="stylesheet" href="css/style.min.css?v=e186bbd6a1329ed5" />
+  <link rel="stylesheet" href="css/pavilion.min.css?v=86976247b9f9" />
+  <link rel="icon" type="image/svg+xml" href="assets/experience/portal.svg" />
 </head>
-<body>
+<body class="home-atelier">
+  <a class="skip-link" href="#main-content" data-i18n="home.access.skip">Aller au contenu</a>
 
   <!-- ======================= Navigation ======================= -->
   <header class="site-header" data-theme="dark">
     <div class="container">
-      <a href="index.html" class="logo"><img src="assets/images/logo.png" alt="ZE Architecture" /></a>
+      <a href="index.html" class="logo" aria-label="ZE Architecture, accueil">
+        <img src="assets/images/logo.png" alt="ZE Architecture" />
+        <span class="logo-fallback" aria-hidden="true"><span>ZE<br>ARCHITECTURE</span></span>
+      </a>
 
       <nav class="main-nav" aria-label="Navigation principale">
         <a href="index.html" class="nav-link is-active" data-i18n="nav.home">Accueil</a>
@@ -50,13 +55,13 @@
         <button data-lang="en">EN</button>
       </div>
 
-      <button class="burger" aria-label="Ouvrir le menu">
+      <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <nav class="mobile-nav" aria-label="Menu mobile">
+  <nav class="mobile-nav" id="mobile-menu" aria-label="Menu mobile">
     <a href="index.html" data-i18n="nav.home">Accueil</a>
     <a href="projets.html" data-i18n="nav.projects">Projets</a>
     <a href="index.html#expertise" data-i18n="nav.expertise">Expertises</a>
@@ -68,36 +73,98 @@
     </div>
   </nav>
 
-  <main>
+  <main id="main-content">
     <!-- ======================= Hero ======================= -->
-    <section class="hero">
-      <div class="hero-media">
-        <img src="assets/images/hero.svg" alt="Projet phare ZE Architecture" />
+    <section class="hero hero--atelier" id="accueil" aria-labelledby="hero-heading">
+      <div class="pavilion-stage" id="pavilion-stage" tabindex="-1" aria-label="Musée de maquettes Ze Architecture" role="region" aria-describedby="pavilion-mode-note" data-i18n-attr="aria-label:home.walkthrough.controls">
+        <img class="pavilion-fallback" src="assets/images/projets/centre-estivage/centre-estivage-2.jpg" alt="Modèle 3D du centre d'estivage El Jadida" width="1200" height="900" fetchpriority="high" data-i18n-attr="alt:home.walkthrough.alt" />
+        <canvas id="pavilion-canvas" aria-hidden="true"></canvas>
       </div>
-      <div class="hero-overlay"></div>
+      <div class="atelier-grid" aria-hidden="true"></div>
+      <div class="cinema-frame" aria-hidden="true"></div>
+      <button type="button" id="intro-skip" class="intro-skip" hidden data-i18n="home.intro.skip">Passer l'introduction</button>
 
-      <div class="container hero-content">
-        <div class="hero-meta reveal">
-          <span data-i18n="home.hero.meta1">Architecture & design d’intérieur</span>
-          <span data-i18n="home.hero.meta2">Basé à Mohammedia</span>
+      <div class="container hero-content" id="hero-copy">
+        <span class="hero-brand">ZE / ARCHITECTURE</span>
+        <div class="hero-meta">
+           <span data-i18n="home.hero.meta1">CENTRE ESTIVAGE — EL JADIDA</span>
+           <span data-i18n="home.hero.meta2">EL JADIDA / MAROC</span>
         </div>
-        <h1 class="hero-title">
-          <span class="line"><span class="line-inner" data-i18n="home.hero.l1">Concevoir</span></span>
-          <span class="line line--muted"><span class="line-inner" data-i18n="home.hero.l2">des espaces</span></span>
-          <span class="line"><span class="line-inner" data-i18n="home.hero.l3">qui inspirent</span></span>
+         <span class="atelier-index" data-i18n="home.walkthrough.index">01 / Six blocs, un bassin, un quartier</span>
+        <h1 class="hero-title" id="hero-heading">
+           <span class="line"><span class="line-inner" data-i18n="home.hero.l1">Blocs.</span></span>
+           <span class="line line--muted"><span class="line-inner" data-i18n="home.hero.l2">Bassin.</span></span>
+           <span class="line"><span class="line-inner" data-i18n="home.hero.l3">Jardins.</span></span>
         </h1>
+         <p class="atelier-intro" data-i18n="home.hero.intro">Le plan masse du centre d'estivage.<br>Redessiné en traits blancs, à l'échelle.</p>
+        <p class="atelier-author">Zineb El Mabrouki <span data-i18n="home.hero.author">Zineb El Mabrouki · Architecte</span></p>
+        <div class="hero-actions">
+          <button type="button" class="walk-enter" id="walkthrough-enter" hidden data-i18n="home.walkthrough.enter">Observer la maquette</button>
+          <a href="#selected-work" class="atelier-link">
+          <span data-i18n="home.hero.projects">Ouvrir la collection</span>
+          <svg width="34" height="14" viewBox="0 0 34 14" fill="none" aria-hidden="true"><path d="M0 7h32m-6-6 6 6-6 6" stroke="currentColor"/></svg>
+          </a>
+        </div>
+        <p class="walk-status" id="walkthrough-status" role="status"></p>
       </div>
 
-      <div class="hero-scroll" data-i18n="home.hero.scroll">Défiler</div>
+      <div class="pavilion-caption">
+           <span class="pavilion-number" aria-hidden="true">01 /</span>
+         <div><span id="pavilion-title" data-i18n="home.walkthrough.title">Centre Estivage / El Jadida</span><small data-i18n="home.walkthrough.caption">Modèle d'étude · dessin technique</small></div>
+      </div>
+      <div class="visit-ui">
+        <button type="button" class="visit-enter" id="visit-enter" aria-pressed="false" data-i18n="home.visit.enter">Visiter le projet</button>
+        <p class="visit-hint" id="visit-hint" hidden data-i18n="home.visit.hint">Glisser pour regarder · ZQSD / flèches pour avancer · Échap pour sortir</p>
+        <div class="visit-pad" aria-label="Avancer dans le projet">
+          <button type="button" data-visit="left" aria-label="Gauche">←</button>
+          <button type="button" data-visit="forward" aria-label="Avancer">↑</button>
+          <button type="button" data-visit="back" aria-label="Reculer">↓</button>
+          <button type="button" data-visit="right" aria-label="Droite">→</button>
+        </div>
+      </div>
+      <p class="pavilion-invitation" id="pavilion-invitation" hidden data-i18n="home.walkthrough.invitation">Faites défiler. La maquette se construit sous vos yeux.</p>
+       <div class="pavilion-controls walkthrough-controls" id="pavilion-controls" hidden role="group" aria-label="Musée de maquettes" data-i18n-attr="aria-label:home.walkthrough.controls">
+        <div class="pavilion-tabs">
+           <span class="walkthrough-hint" data-i18n="home.walkthrough.hint">Glisser pour orbiter · flèches pour cadrer · Échap pour sortir</span>
+           <button type="button" id="walkthrough-reset" data-i18n="home.walkthrough.reset">Revenir à l’axe</button>
+           <button type="button" id="pavilion-motion" aria-pressed="false" data-i18n="home.walkthrough.guide">Annotations techniques</button>
+           <button type="button" id="walkthrough-exit" data-i18n="home.walkthrough.exit">Masquer les annotations</button>
+        </div>
+        <div class="walkthrough-pad" aria-label="Déplacement tactile" data-i18n-attr="aria-label:home.walkthrough.pad">
+          <button type="button" data-walk="left" aria-label="Gauche" data-i18n-attr="aria-label:home.walkthrough.left">←</button>
+          <button type="button" data-walk="forward" aria-label="Avancer" data-i18n-attr="aria-label:home.walkthrough.forward">↑</button>
+          <button type="button" data-walk="back" aria-label="Reculer" data-i18n-attr="aria-label:home.walkthrough.back">↓</button>
+          <button type="button" data-walk="right" aria-label="Droite" data-i18n-attr="aria-label:home.walkthrough.right">→</button>
+        </div>
+           <p class="pavilion-mode-note" id="pavilion-mode-note" data-i18n="home.walkthrough.note">Le scroll assemble les fondations, la structure et le toit.</p>
+      </div>
+      <div class="atelier-bottom container">
+        <span data-i18n="home.hero.signature">Traits blancs. Échelle précise. Projet réel.</span>
+        <a href="#manifesto"><span data-i18n="home.hero.scroll">Défiler</span><span aria-hidden="true">↓</span></a>
+      </div>
     </section>
 
+    <nav class="journey-nav" aria-label="Parcours de découverte" data-i18n-attr="aria-label:home.journey.nav">
+       <a href="#manifesto" data-i18n="home.journey.feel">Observer</a>
+       <a href="#selected-work" data-i18n="home.journey.live">Assembler</a>
+       <a href="#atelier" data-i18n="home.journey.meet">Mesurer</a>
+       <a href="#conversation" data-i18n="home.journey.imagine">Échanger</a>
+      <span class="journey-progress" aria-hidden="true"></span>
+    </nav>
+
     <!-- ======================= Manifesto ======================= -->
-    <section class="statement">
-      <p class="reveal" data-i18n="home.statement">L'architecture n'est pas une question de forme, mais de lumière, d'espace et de la manière dont la vie s'y déploie.</p>
+    <section class="statement statement--atelier" id="manifesto" data-chapter>
+      <span class="label" data-i18n="home.statement.label">Masse, vide, lumière.</span>
+      <p class="reveal" data-i18n="home.statement">Une maquette ne réduit pas l'architecture. Elle révèle la structure, la lumière et l'échelle avant le bâtiment.</p>
+      <div class="material-notes" aria-label="Palette architecturale" data-i18n-attr="aria-label:home.material.palette">
+         <span><i class="material-lime" aria-hidden="true"></i><span data-i18n="home.material.lime">Plâtre blanc</span></span>
+         <span><i class="material-clay" aria-hidden="true"></i><span data-i18n="home.material.clay">Ombre portée</span></span>
+        <span><i class="material-brass" aria-hidden="true"></i><span data-i18n="home.material.brass">Ligne technique</span></span>
+      </div>
     </section>
 
     <!-- ======================= Journal ======================= -->
-    <section class="section" id="journal">
+    <section class="section" id="journal" data-chapter>
       <div class="container">
         <div class="section-head reveal">
           <div>
@@ -170,12 +237,13 @@
     </section>
 
     <!-- ======================= Selected works ======================= -->
-    <section class="section">
+    <section class="section selected-works" id="selected-work" data-chapter>
       <div class="container">
         <div class="section-head reveal">
           <div>
             <span class="label">02 — <span data-i18n="home.section.projects.label">Travaux choisis</span></span>
-            <h2 style="margin-top:.9rem">ZE Architecture</h2>
+            <h2 style="margin-top:.9rem" data-i18n="home.projects.heading">Des lieux. Des vies.</h2>
+            <p class="section-note" data-i18n="home.projects.note">De l'intimité d'une maison à l'énergie d'un lieu partagé.</p>
           </div>
           <a href="projets.html" class="link-arrow" data-i18n="home.section.projects.link">Tous les projets</a>
         </div>
@@ -227,7 +295,7 @@
     </section>
 
     <!-- ======================= Expertise ======================= -->
-    <section class="section" style="padding-top:0" id="expertise">
+    <section class="section" style="padding-top:0" id="expertise" data-chapter>
       <div class="container">
         <div class="section-head reveal">
           <div>
@@ -281,7 +349,7 @@
     </section>
 
     <!-- ======================= About teaser ======================= -->
-    <section class="section" style="padding-top:0">
+    <section class="section" style="padding-top:0" id="atelier" data-chapter>
       <div class="container">
         <div class="about-teaser">
           <div class="media reveal">
@@ -290,6 +358,7 @@
           <div class="reveal reveal-delay-1">
             <span class="label" style="display:block;margin-bottom:1.1rem">04 — <span data-i18n="home.about.label">Le cabinet</span></span>
             <h2 data-i18n="home.about.title">Architecture & design d’intérieur, pensés ensemble.</h2>
+            <p class="architect-name">Zineb El Mabrouki <span data-i18n="home.about.role">Fondatrice de ZE Architecture</span></p>
             <div class="body">
               <p data-i18n="home.about.p1">ZE Architecture est un cabinet fondé sur la conviction qu'un bâtiment doit répondre à son contexte, à son usage et à ceux qui le vivent au quotidien.</p>
               <p data-i18n="home.about.p2">De l'enveloppe à l'aménagement, chaque projet est abordé comme une collaboration — entre le lieu, la matière et la lumière — pour créer des espaces à la fois fonctionnels et sensibles.</p>
@@ -301,9 +370,12 @@
     </section>
 
     <!-- ======================= CTA ======================= -->
-    <section class="cta-band">
+    <section class="cta-band" id="conversation" data-chapter>
+      <svg class="cta-contours" viewBox="0 0 900 400" fill="none" aria-hidden="true">
+        <g stroke="currentColor"><path d="M250 400V190a200 200 0 0 1 400 0v210M275 400V190a175 175 0 0 1 350 0v210M300 400V190a150 150 0 0 1 300 0v210M325 400V190a125 125 0 0 1 250 0v210"/></g>
+      </svg>
       <div class="container cta-inner">
-        <h2 class="reveal" data-i18n="home.cta.title">Vous avez un projet à bâtir ?</h2>
+        <h2 class="reveal" data-i18n="home.cta.title">Et si votre lieu commençait ici ?</h2>
         <a href="contact.html" class="btn btn--light reveal reveal-delay-1" data-i18n="home.cta.link">Discutons-en</a>
       </div>
     </section>
@@ -350,7 +422,9 @@
     </div>
   </footer>
 
-  <script src="js/i18n.min.js?v=20260826"></script>
-  <script src="js/main.min.js?v=20260826"></script>
+  <script src="js/i18n.min.js?v=4124efae9812"></script>
+  <script src="js/main.min.js?v=d44d2536f418d6f9"></script>
+  <script defer src="js/experience.min.js?v=188a97cff9a898cb"></script>
+  <script type="module" src="js/pavilion.min.js?v=414e77e181c5"></script>
 </body>
 </html>

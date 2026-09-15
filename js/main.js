@@ -149,6 +149,7 @@
   function closeMobileNav() {
     if (!burger || !mobileNav) return;
     burger.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
     mobileNav.classList.remove('is-open');
     document.body.style.overflow = '';
   }
@@ -157,11 +158,18 @@
     burger.addEventListener('click', () => {
       const open = mobileNav.classList.toggle('is-open');
       burger.classList.toggle('is-open', open);
+      burger.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
     });
 
     mobileNav.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', closeMobileNav);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && mobileNav.classList.contains('is-open')) {
+        closeMobileNav();
+        burger.focus();
+      }
     });
   }
 
